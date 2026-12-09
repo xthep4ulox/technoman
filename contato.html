@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contato — Technoman</title>
+  <meta name="description" content="Entre em contato para solicitar seu site profissional ou landing page de alta conversão." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <div class="page-shell">
+    <!-- Navegação -->
+    <header class="topbar">
+      <a href="index.html" class="brand">
+        <span class="brand-mark" data-config="brandInitials">TM</span>
+        <div class="brand-meta">
+          <strong data-config="brandName">Technoman</strong>
+          <span data-config="role">Sites &amp; Desenvolvimento Web</span>
+        </div>
+      </a>
+
+      <nav class="main-nav" aria-label="Menu principal">
+        <a href="index.html" class="nav-link">Início</a>
+        <a href="projetos.html" class="nav-link">Projetos</a>
+        <a href="sobre.html" class="nav-link">Sobre &amp; Processo</a>
+        <a href="contato.html" class="nav-link active">Contato</a>
+      </nav>
+
+      <a data-link="whatsapp" href="#" target="_blank" rel="noopener noreferrer" class="topbar-cta">WhatsApp direto ↗</a>
+    </header>
+
+    <main class="main-grid">
+      <!-- ESQUERDA -->
+      <section>
+        <div class="eyebrow-row">
+          <span class="eyebrow-pill">Contato Direto</span>
+          <span class="eyebrow-sub">· Resposta rápida</span>
+        </div>
+
+        <h1 class="headline headline-sm">
+          Seu site precisa fazer uma coisa bem feita:
+          <span class="headline-accent" style="display: block;">trazer clientes todos os dias.</span>
+        </h1>
+
+        <p class="lead">
+          Escolha o que você precisa ao lado ou clique em uma das opções abaixo para iniciar a conversa direto comigo no WhatsApp.
+        </p>
+
+        <div class="specialty-grid" role="group" aria-label="Selecionar tipo de projeto">
+          <button type="button" class="spec-card" data-select-type="Landing Page de Vendas">
+            <div class="spec-top"><span>01</span><span>→</span></div>
+            <strong>Landing Pages</strong>
+            <span>Para escalar anúncios e gerar leads no WhatsApp.</span>
+          </button>
+
+          <button type="button" class="spec-card" data-select-type="Site Institucional">
+            <div class="spec-top"><span>02</span><span>→</span></div>
+            <strong>Site Empresarial</strong>
+            <span>Visual profissional para passar confiança imediata.</span>
+          </button>
+
+          <button type="button" class="spec-card" data-select-type="Redesign de Site Atual">
+            <div class="spec-top"><span>03</span><span>→</span></div>
+            <strong>Redesign</strong>
+            <span>Modernizar e acelerar um site que já existe.</span>
+          </button>
+        </div>
+
+        <div class="proof-quote">
+          <div class="stars" aria-label="5 de 5 estrelas">★★★★★</div>
+          <p>“Atendimento super rápido e objetivo. O site ficou exatamente do jeito que precisávamos e já trouxe retorno na primeira semana.”</p>
+          <div class="quote-author">
+            <span class="avatar">RC</span>
+            <div>
+              <strong>Rafael Costa</strong>
+              <span>Cliente · Serviços Empresariais</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- DIREITA: CARD DE CONTATO ALTO CONTRASTE -->
+      <section aria-label="Formulário de contato">
+        <div class="contact-card">
+          <div class="card-top">
+            <div>
+              <h2>Vamos tirar seu projeto do papel</h2>
+              <p>Preencha em 30 segundos e receba meu retorno direto no WhatsApp.</p>
+            </div>
+            <span class="reply-chip">⚡ Rápido</span>
+          </div>
+
+          <form id="contact-form" class="contact-form" novalidate>
+            <div class="field">
+              <label>O que você quer criar?</label>
+              <div class="chip-grid">
+                <button type="button" class="choice-chip active" data-type="Landing Page de Vendas">⚡ Landing Page</button>
+                <button type="button" class="choice-chip" data-type="Site Institucional">◼ Site Institucional</button>
+                <button type="button" class="choice-chip" data-type="Redesign de Site Atual">↻ Melhorar Site</button>
+                <button type="button" class="choice-chip" data-type="Sistema ou Projeto Sob Medida">&lt;/&gt; Sob Medida</button>
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="nome">Seu nome *</label>
+                <input id="nome" name="nome" type="text" placeholder="Como posso te chamar?" autocomplete="name" required />
+              </div>
+              <div class="field">
+                <label for="whatsapp">Seu WhatsApp *</label>
+                <input id="whatsapp" name="whatsapp" type="tel" placeholder="(11) 99999-9999" autocomplete="tel" required />
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="negocio">Seu negócio / nicho</label>
+                <input id="negocio" name="negocio" type="text" placeholder="Ex.: Clínica, Loja, Serviços" />
+              </div>
+              <div class="field">
+                <label for="prazo">Prazo ideal</label>
+                <select id="prazo" name="prazo">
+                  <option value="O quanto antes">O quanto antes</option>
+                  <option value="Nos próximos 30 dias">Nos próximos 30 dias</option>
+                  <option value="Estou planejando ainda">Estou planejando ainda</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="mensagem">Conte um pouco da sua ideia <span class="opt">(opcional)</span></label>
+              <textarea id="mensagem" name="mensagem" rows="3" placeholder="Ex.: Quero uma página rápida para rodar anúncios no Google..."></textarea>
+            </div>
+
+            <div id="form-error" class="form-error" role="alert" hidden></div>
+
+            <button type="submit" class="cta-submit">
+              <span>Enviar e continuar no WhatsApp</span>
+              <span>→</span>
+            </button>
+
+            <div class="card-footer-note">
+              <span>Sem compromisso · Conversa direta comigo</span>
+              <a data-link="email" href="mailto:technoman995@gmail.com">ou enviar por e-mail</a>
+            </div>
+          </form>
+
+          <div id="form-success" class="success-panel" hidden>
+            <div class="success-icon">✓</div>
+            <h3>Resumo pronto para enviar!</h3>
+            <p style="font-size: 13px; color: var(--card-muted);">Abrimos seu WhatsApp com tudo organizado. Se não abriu, clique abaixo:</p>
+            <pre id="message-preview" class="message-preview"></pre>
+            <a id="retry-wa" href="#" target="_blank" rel="noopener noreferrer" class="cta-submit">
+              <span>Abrir WhatsApp agora</span>
+              <span>→</span>
+            </a>
+            <div class="success-secondary-row">
+              <button type="button" id="copy-btn" class="ghost-btn">Copiar texto</button>
+              <button type="button" id="reset-btn" class="ghost-btn">Editar dados</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>© <span id="year"></span> <span data-config="brandName">Technoman</span> · Sites sob medida</span>
+      <nav class="socials" aria-label="Redes sociais">
+        <a data-link="instagram" href="#" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a data-link="linkedin" href="#" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a data-link="github" href="#" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

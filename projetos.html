@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projetos — Technoman</title>
+  <meta name="description" content="Veja os sites, landing pages e projetos web já desenvolvidos com foco em velocidade e geração de clientes." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <div class="page-shell">
+    <!-- Navegação -->
+    <header class="topbar">
+      <a href="index.html" class="brand">
+        <span class="brand-mark" data-config="brandInitials">TM</span>
+        <div class="brand-meta">
+          <strong data-config="brandName">Technoman</strong>
+          <span data-config="role">Sites &amp; Desenvolvimento Web</span>
+        </div>
+      </a>
+
+      <nav class="main-nav" aria-label="Menu principal">
+        <a href="index.html" class="nav-link">Início</a>
+        <a href="projetos.html" class="nav-link active">Projetos</a>
+        <a href="sobre.html" class="nav-link">Sobre &amp; Processo</a>
+        <a href="contato.html" class="nav-link">Contato</a>
+      </nav>
+
+      <a href="contato.html" class="topbar-cta">Pedir Orçamento →</a>
+    </header>
+
+    <main class="content-stack">
+      <section>
+        <div class="eyebrow-row">
+          <span class="eyebrow-pill">Trabalhos Realizados</span>
+          <span class="eyebrow-sub">· Cases com foco em resultado</span>
+        </div>
+
+        <h1 class="headline headline-sm">
+          Projetos criados para <span class="headline-accent">gerar negócios reais.</span>
+        </h1>
+
+        <p class="lead" style="margin-bottom: 24px;">
+          Filtre por categoria ou clique em qualquer projeto para ver o desafio do cliente, a solução aplicada e o resultado obtido.
+        </p>
+
+        <!-- Filtros -->
+        <div class="filter-bar" role="group" aria-label="Filtrar projetos">
+          <button type="button" class="filter-btn active" data-filter="Todos">Todos</button>
+          <button type="button" class="filter-btn" data-filter="Landing Page">Landing Pages</button>
+          <button type="button" class="filter-btn" data-filter="Site Institucional">Sites Institucionais</button>
+          <button type="button" class="filter-btn" data-filter="Sistema Web">Sistemas Web</button>
+        </div>
+
+        <!-- Grid preenchido via script.js -->
+        <div id="all-projects" class="projects-grid"></div>
+      </section>
+
+      <section class="cta-banner">
+        <div>
+          <h2>Quer um resultado parecido no seu negócio?</h2>
+          <p>Clique abaixo, escolha o tipo de projeto e vamos conversar direto pelo WhatsApp — sem compromisso.</p>
+        </div>
+        <a href="contato.html" class="btn-primary">Solicitar meu projeto →</a>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>© <span id="year"></span> <span data-config="brandName">Technoman</span> · Sites sob medida</span>
+      <nav class="socials" aria-label="Redes sociais">
+        <a data-link="instagram" href="#" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a data-link="linkedin" href="#" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a data-link="github" href="#" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+    </footer>
+  </div>
+
+  <!-- Modal de detalhes -->
+  <div id="project-modal" class="modal-backdrop" hidden>
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-header">
+        <div>
+          <div id="modal-cat" style="font-size: 11px; font-weight: 800; color: var(--accent); text-transform: uppercase;"></div>
+          <h3 id="modal-title" style="font-size: 22px; font-weight: 900; margin-top: 2px;"></h3>
+        </div>
+        <button type="button" id="modal-close-btn" class="modal-close" aria-label="Fechar">✕</button>
+      </div>
+      <div class="modal-grid">
+        <div class="modal-block">
+          <strong>Desafio do cliente</strong>
+          <p id="modal-challenge"></p>
+        </div>
+        <div class="modal-block">
+          <strong>Solução entregue</strong>
+          <p id="modal-solution"></p>
+        </div>
+      </div>
+      <div class="modal-block">
+        <strong>Resultado alcançado</strong>
+        <p id="modal-result" style="font-weight: 800; color: #166534;"></p>
+      </div>
+      <a id="modal-cta" href="contato.html" class="cta-submit">
+        <span>Quero um projeto parecido</span>
+        <span>→</span>
+      </a>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
