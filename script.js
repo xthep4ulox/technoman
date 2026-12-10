@@ -185,6 +185,87 @@ if (shareBtn) {
 }
 
 // ==============================================================
+// 4B. JANELA INTERATIVA DE FORMATOS NO HERO (index.html)
+// ==============================================================
+const STUDIO_TABS_DATA = {
+  landing: {
+    url: "technoman.com.br/landing-page",
+    badge: "FOCO EM TRÁFEGO PAGO",
+    title: "Página feita para converter anúncios em leads",
+    desc: "Ideal para Google Ads e Instagram. Estrutura direta ao ponto, leitura escaneável no celular e botões estratégicos para o WhatsApp.",
+    items: [
+      "Carregamento instantâneo",
+      "Copy comercial objetiva",
+      "Pixel & Google prontos",
+      "WhatsApp pré-preenchido"
+    ],
+    ctaLabel: "Quer uma Landing Page sob medida?",
+    ctaHref: "contato.html?tipo=Landing%20Page%20de%20Vendas"
+  },
+  site: {
+    url: "technoman.com.br/site-empresarial",
+    badge: "AUTORIDADE & GOOGLE",
+    title: "Site completo para posicionar sua marca",
+    desc: "Ideal para empresas e profissionais liberais que querem transmitir credibilidade imediata e ser encontrados nas buscas do Google.",
+    items: [
+      "Visual 100% exclusivo",
+      "Múltiplas páginas organizadas",
+      "SEO local estruturado",
+      "Domínio .com.br + HTTPS"
+    ],
+    ctaLabel: "Quer um Site Empresarial autoral?",
+    ctaHref: "contato.html?tipo=Site%20Institucional"
+  },
+  webapp: {
+    url: "technoman.com.br/sistema-web",
+    badge: "FERRAMENTA SOB MEDIDA",
+    title: "Aplicações web rápidas para sua operação",
+    desc: "Plataformas interativas, simulados, calculadoras ou painéis feitos sob medida para economizar tempo e encantar seus clientes.",
+    items: [
+      "Fluxo 100% personalizado",
+      "Funciona no PC e celular",
+      "Interface limpa e intuitiva",
+      "Código 100% seu"
+    ],
+    ctaLabel: "Tem um sistema ou ideia sob medida?",
+    ctaHref: "contato.html?tipo=Sistema%20ou%20Projeto%20Sob%20Medida"
+  }
+};
+
+const studioTabButtons = document.querySelectorAll("[data-studio-tab]");
+if (studioTabButtons.length > 0) {
+  const sUrl = document.getElementById("studio-url");
+  const sBadge = document.getElementById("studio-badge");
+  const sTitle = document.getElementById("studio-title");
+  const sDesc = document.getElementById("studio-desc");
+  const sList = document.getElementById("studio-list");
+  const sCtaLabel = document.getElementById("studio-cta-label");
+  const sCtaLink = document.getElementById("studio-cta-link");
+
+  studioTabButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const key = btn.dataset.studioTab;
+      const data = STUDIO_TABS_DATA[key];
+      if (!data) return;
+
+      studioTabButtons.forEach((b) => {
+        const isActive = b === btn;
+        b.classList.toggle("active", isActive);
+        b.setAttribute("aria-selected", String(isActive));
+      });
+
+      if (sUrl) sUrl.textContent = data.url;
+      if (sBadge) sBadge.textContent = data.badge;
+      if (sTitle) sTitle.textContent = data.title;
+      if (sDesc) sDesc.textContent = data.desc;
+      if (sList) sList.innerHTML = data.items.map((item) => `<li>${item}</li>`).join("");
+      if (sCtaLabel) sCtaLabel.textContent = data.ctaLabel;
+      if (sCtaLink) sCtaLink.href = data.ctaHref;
+    });
+  });
+}
+
+// ==============================================================
 // 5. ACCORDION DE FAQ NUMERADO (Home e Sobre)
 // ==============================================================
 document.querySelectorAll(".faq-trigger").forEach((trigger) => {
@@ -193,10 +274,10 @@ document.querySelectorAll(".faq-trigger").forEach((trigger) => {
     if (!row) return;
     const isOpen = row.classList.contains("is-open");
 
-    // Fecha os demais itens no mesmo card para manter visual limpo
-    const parentCard = row.closest(".faq-card");
-    if (parentCard) {
-      parentCard.querySelectorAll(".faq-row.is-open").forEach((openRow) => {
+    // Fecha os demais itens no mesmo grupo para manter visual limpo
+    const parentGroup = row.closest(".faq-stack, .faq-card");
+    if (parentGroup) {
+      parentGroup.querySelectorAll(".faq-row.is-open").forEach((openRow) => {
         if (openRow !== row) {
           openRow.classList.remove("is-open");
           const btn = openRow.querySelector(".faq-trigger");
