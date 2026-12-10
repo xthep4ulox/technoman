@@ -8,153 +8,278 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="bg-grid" aria-hidden="true"></div>
+  <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
 
-  <div class="page-shell">
-    <!-- Navegação -->
-    <header class="topbar">
-      <a href="index.html" class="brand">
-        <span class="brand-mark" data-config="brandInitials">TM</span>
-        <div class="brand-meta">
-          <strong data-config="brandName">Technoman</strong>
-          <span data-config="role">Sites &amp; Desenvolvimento Web</span>
+  <header class="navbar-wrap">
+    <div id="navbar" class="navbar">
+      <div class="navbar-inner">
+        <a href="index.html" class="brand">
+          <span class="brand-mark" data-config="brandInitials">TM</span>
+          <div class="brand-meta">
+            <strong data-config="brandName">Technoman</strong>
+            <span data-config="role">Sites &amp; Desenvolvimento Web</span>
+          </div>
+        </a>
+
+        <nav class="main-nav" aria-label="Menu principal">
+          <a href="index.html" class="nav-link">Início</a>
+          <a href="index.html#servicos" class="nav-link">Serviços</a>
+          <a href="projetos.html" class="nav-link">Portfólio</a>
+          <a href="sobre.html" class="nav-link active">Sobre</a>
+          <a href="contato.html" class="nav-link">Contato</a>
+        </nav>
+
+        <div class="nav-actions">
+          <a href="contato.html" class="topbar-cta">Solicitar Orçamento</a>
+          <button type="button" id="menu-toggle" class="menu-toggle" aria-label="Abrir menu" aria-expanded="false">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <line x1="4" y1="7" x2="20" y2="7"></line>
+              <line x1="4" y1="12" x2="20" y2="12"></line>
+              <line x1="4" y1="17" x2="20" y2="17"></line>
+            </svg>
+          </button>
         </div>
-      </a>
+      </div>
+    </div>
+  </header>
 
-      <nav class="main-nav" aria-label="Menu principal">
-        <a href="index.html" class="nav-link">Início</a>
-        <a href="projetos.html" class="nav-link">Projetos</a>
-        <a href="sobre.html" class="nav-link active">Sobre &amp; Processo</a>
-        <a href="contato.html" class="nav-link">Contato</a>
-      </nav>
+  <div id="mobile-drawer" class="mobile-drawer" aria-hidden="true">
+    <a href="index.html" class="nav-link">Início</a>
+    <a href="index.html#servicos" class="nav-link">Serviços</a>
+    <a href="projetos.html" class="nav-link">Portfólio</a>
+    <a href="sobre.html" class="nav-link active">Sobre &amp; Processo</a>
+    <a href="contato.html" class="nav-link">Contato</a>
+    <a href="contato.html" class="topbar-cta">Solicitar Orçamento →</a>
+  </div>
 
-      <a href="contato.html" class="topbar-cta">Pedir Orçamento →</a>
-    </header>
-
-    <main class="content-stack">
-      <!-- Intro -->
-      <section class="hero-home">
-        <div>
-          <div class="eyebrow-row">
-            <span class="eyebrow-pill">Sobre Mim</span>
-            <span class="eyebrow-sub">· Atendimento direto</span>
-          </div>
-
-          <h1 class="headline headline-sm">
-            Sem agência enrolada, sem template pronto: <span class="headline-accent">você fala direto com quem constrói.</span>
-          </h1>
-
-          <p class="lead">
-            Acredito que um bom site não serve apenas para "estar na internet" — ele precisa abrir rápido no celular, passar confiança imediata e facilitar ao máximo o cliente clicar para falar com você.
-          </p>
-
-          <div class="btn-row">
-            <a href="contato.html" class="btn-primary">Conversar sobre meu site →</a>
-            <a href="projetos.html" class="btn-secondary">Ver projetos já feitos</a>
-          </div>
-        </div>
-
-        <aside class="hero-panel">
-          <strong style="font-size: 16px;">O que você sempre recebe nos projetos:</strong>
-          <div class="info-card" style="padding: 14px;">
-            <strong style="font-size: 13px;">✓ Design exclusivo para a sua marca</strong>
-            <p>Nada de layout reciclado igual ao da concorrência.</p>
-          </div>
-          <div class="info-card" style="padding: 14px;">
-            <strong style="font-size: 13px;">✓ Estrutura preparada para tráfego e Google</strong>
-            <p>Pronto para receber Google Ads, Meta Pixel e SEO local.</p>
-          </div>
-          <div class="info-card" style="padding: 14px;">
-            <strong style="font-size: 13px;">✓ Propriedade total do seu site</strong>
-            <p>O código e o domínio são 100% seus, sem depender de mensalidade presa.</p>
-          </div>
-        </aside>
-      </section>
-
-      <!-- Como funciona em 4 etapas -->
-      <section>
-        <div class="section-header">
+  <main>
+    <!-- Intro Split -->
+    <section class="page-hero" style="padding-bottom: 72px;">
+      <div class="container">
+        <div class="hero-grid">
           <div>
-            <div class="eyebrow-row" style="margin-bottom: 8px;">
-              <span class="eyebrow-pill">Etapas</span>
+            <span class="section-eyebrow">SOBRE MIM · ATENDIMENTO DIRETO</span>
+            <h1>
+              Sem agência enrolada, sem template pronto: <span class="text-gradient">você fala direto com quem constrói.</span>
+            </h1>
+            <p class="lead">
+              Acredito que um bom site não serve apenas para "estar na internet" — ele precisa abrir rápido no celular, passar confiança imediata e facilitar ao máximo o cliente clicar para falar com você.
+            </p>
+            <div class="btn-row">
+              <a href="contato.html" class="btn-glow">Conversar sobre meu site →</a>
+              <a href="projetos.html" class="btn-ghost">Ver projetos já feitos</a>
             </div>
-            <h2 class="section-title">Como o seu site sai do papel</h2>
           </div>
+
+          <aside class="checklist-panel">
+            <strong style="font-size: 16px;">O que você sempre recebe nos projetos:</strong>
+            <div class="checklist-item">
+              <strong>✓ Design exclusivo para a sua marca</strong>
+              <p>Nada de layout reciclado igual ao da concorrência.</p>
+            </div>
+            <div class="checklist-item">
+              <strong>✓ Estrutura preparada para tráfego e Google</strong>
+              <p>Pronto para receber Google Ads, Meta Pixel e SEO local.</p>
+            </div>
+            <div class="checklist-item">
+              <strong>✓ Propriedade total do seu site</strong>
+              <p>O código e o domínio são 100% seus, sem depender de mensalidade presa.</p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Como funciona em 4 etapas -->
+    <section class="band band-alt">
+      <div class="container">
+        <div class="section-header-center">
+          <span class="section-eyebrow">ETAPAS DO PROJETO</span>
+          <h2>Como o seu site <span class="heading-italic">sai do papel.</span></h2>
+          <div class="accent-bar" aria-hidden="true"></div>
         </div>
 
         <div class="cards-4">
-          <div class="info-card">
+          <article class="info-card">
             <span class="info-num">01 / ALINHAMENTO</span>
             <h3>Conversa rápida</h3>
             <p>Entendemos seu público, seu diferencial e qual ação principal o visitante precisa tomar ao entrar no site.</p>
-          </div>
-          <div class="info-card">
+          </article>
+          <article class="info-card">
             <span class="info-num">02 / ESTRUTURA</span>
             <h3>Layout e textos</h3>
             <p>Desenho o visual sob medida e organizo os textos para destacar benefícios e gerar confiança logo nos primeiros segundos.</p>
-          </div>
-          <div class="info-card">
+          </article>
+          <article class="info-card">
             <span class="info-num">03 / CÓDIGO</span>
             <h3>Desenvolvimento</h3>
             <p>Transformo o layout em um site ultraleve, responsivo para qualquer celular e integrado ao seu WhatsApp e redes.</p>
-          </div>
-          <div class="info-card">
+          </article>
+          <article class="info-card">
             <span class="info-num">04 / PUBLICAÇÃO</span>
             <h3>No ar + suporte</h3>
             <p>Publico no seu domínio, testo tudo em dispositivos reais e acompanho os ajustes iniciais após o lançamento.</p>
-          </div>
+          </article>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <!-- FAQ comercial (sem valores) -->
-      <section>
-        <div class="section-header">
-          <div>
-            <div class="eyebrow-row" style="margin-bottom: 8px;">
-              <span class="eyebrow-pill">Dúvidas Frequentes</span>
+    <!-- FAQ -->
+    <section class="band">
+      <div class="container">
+        <div class="section-header-center">
+          <span class="section-eyebrow">DÚVIDAS FREQUENTES</span>
+          <h2>Perguntas comuns <span class="heading-italic">antes de começar.</span></h2>
+          <div class="accent-bar" aria-hidden="true"></div>
+        </div>
+
+        <div class="faq-card">
+          <div class="faq-row is-open">
+            <button type="button" class="faq-trigger" aria-expanded="true">
+              <span class="faq-index">01</span>
+              <span class="faq-question">Eu ainda não tenho textos prontos nem fotos profissionais. Isso impede de começar?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel-inner">
+                <div class="faq-panel-content">
+                  Não impede. Durante nossa conversa inicial eu te ajudo a estruturar os textos comerciais da página e indico exatamente o que funciona melhor para o seu segmento.
+                </div>
+              </div>
             </div>
-            <h2 class="section-title">Perguntas comuns antes de começar</h2>
+          </div>
+
+          <div class="faq-row">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span class="faq-index">02</span>
+              <span class="faq-question">O site funciona bem para rodar anúncios no Google Ads e Instagram?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel-inner">
+                <div class="faq-panel-content">
+                  Sim. Todo o projeto é pensado com foco em carregamento rápido no 4G, leitura fácil no celular e botões claros de conversão para aproveitar ao máximo cada clique dos seus anúncios.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-row">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span class="faq-index">03</span>
+              <span class="faq-question">Você ajuda a colocar o site no ar com domínio próprio (.com.br)?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel-inner">
+                <div class="faq-panel-content">
+                  Sim! Eu cuido da configuração completa para você não precisar se preocupar com parte técnica, deixando seu site online e seguro com cadeado HTTPS.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-row">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span class="faq-index">04</span>
+              <span class="faq-question">Como faço para saber prazo e formato ideal para o meu caso?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel-inner">
+                <div class="faq-panel-content">
+                  Basta ir na página de contato, escolher o tipo de projeto e mandar uma mensagem rápida — eu analiso seu objetivo e te passo tudo certinho pelo WhatsApp.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band-alt">
+      <div class="container">
+        <div class="spotlight-cta">
+          <h2>VAMOS CONVERSAR SOBRE O <span class="text-gradient">SEU PROJETO</span>?</h2>
+          <p>Preencha o contato rápido e receba meu retorno direto no WhatsApp, sem compromisso.</p>
+          <a href="contato.html" class="btn-glow">Ir para o contato →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="site-footer-wrap">
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <a href="index.html" class="brand">
+              <span class="brand-mark" data-config="brandInitials">TM</span>
+              <div class="brand-meta">
+                <strong data-config="brandName">Technoman</strong>
+                <span data-config="role">Sites &amp; Desenvolvimento Web</span>
+              </div>
+            </a>
+            <p class="footer-brand-desc">
+              Desenvolvimento web sob medida com foco em velocidade, design autoral e conversão real para empresas e profissionais.
+            </p>
+          </div>
+
+          <div class="footer-col">
+            <h4>Navegação</h4>
+            <nav class="footer-links" aria-label="Links do rodapé">
+              <a href="index.html">Início</a>
+              <a href="index.html#servicos">Serviços</a>
+              <a href="projetos.html">Portfólio</a>
+              <a href="sobre.html">Sobre &amp; Processo</a>
+              <a href="contato.html">Contato</a>
+            </nav>
+          </div>
+
+          <div class="footer-col">
+            <h4>Social</h4>
+            <div class="social-icons-row">
+              <a data-link="instagram" href="#" target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="Instagram">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+                </svg>
+              </a>
+              <a data-link="whatsapp" href="#" target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="WhatsApp">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+                </svg>
+              </a>
+              <button type="button" id="share-site-btn" class="social-icon-btn" aria-label="Copiar link do site">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+                </svg>
+              </button>
+            </div>
           </div>
         </div>
 
-        <div class="faq-list">
-          <details class="faq-item" open>
-            <summary>Eu ainda não tenho textos prontos nem fotos profissionais. Isso impede de começar?</summary>
-            <p>Não impede. Durante nossa conversa inicial eu te ajudo a estruturar os textos comerciais da página e indico exatamente o que funciona melhor para o seu segmento.</p>
-          </details>
-          <details class="faq-item">
-            <summary>O site funciona bem para rodar anúncios no Google Ads e Instagram?</summary>
-            <p>Sim. Todo o projeto é pensado com foco em carregamento rápido no 4G, leitura fácil no celular e botões claros de conversão para aproveitar ao máximo cada clique dos seus anúncios.</p>
-          </details>
-          <details class="faq-item">
-            <summary>Você ajuda a colocar o site no ar com domínio próprio (.com.br)?</summary>
-            <p>Sim! Eu cuido da configuração completa para você não precisar se preocupar com parte técnica, deixando seu site online e seguro com cadeado HTTPS.</p>
-          </details>
-          <details class="faq-item">
-            <summary>Como faço para saber prazo e formato ideal para o meu caso?</summary>
-            <p>Basta ir na página de contato, escolher o tipo de projeto e mandar uma mensagem rápida — eu analiso seu objetivo e te passo tudo certinho pelo WhatsApp.</p>
-          </details>
+        <div class="footer-bottom">
+          <span><strong>© <span id="year"></span> <span data-config="brandName">Technoman</span>.</strong> Sites &amp; Desenvolvimento Web Sob Medida.</span>
+          <span>Desenvolvido por <strong data-config="brandName">Technoman</strong></span>
         </div>
-      </section>
-
-      <section class="cta-banner">
-        <div>
-          <h2>Vamos conversar sobre o seu projeto?</h2>
-          <p>Preencha o contato rápido e receba meu retorno direto no WhatsApp, sem compromisso.</p>
-        </div>
-        <a href="contato.html" class="btn-primary">Ir para o contato →</a>
-      </section>
-    </main>
-
-    <footer class="footer">
-      <span>© <span id="year"></span> <span data-config="brandName">Technoman</span> · Sites sob medida</span>
-      <nav class="socials" aria-label="Redes sociais">
-        <a data-link="instagram" href="#" target="_blank" rel="noopener noreferrer">Instagram</a>
-        <a data-link="linkedin" href="#" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        <a data-link="github" href="#" target="_blank" rel="noopener noreferrer">GitHub</a>
-      </nav>
+      </div>
     </footer>
   </div>
+
+  <div class="fab-stack">
+    <button type="button" id="back-to-top" class="fab-btn fab-top" aria-label="Voltar ao topo">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 19V5M5 12l7-7 7 7"/>
+      </svg>
+    </button>
+    <a data-link="whatsapp" href="#" target="_blank" rel="noopener noreferrer" class="fab-btn fab-wa" aria-label="Falar no WhatsApp">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+      </svg>
+    </a>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite">Link copiado!</div>
 
   <script src="script.js"></script>
 </body>

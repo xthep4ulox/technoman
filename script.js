@@ -109,7 +109,126 @@ document.querySelectorAll('[data-link="github"]').forEach((el) => {
 });
 
 // ==============================================================
-// 4. RENDERIZAÇÃO DE PROJETOS (Home e Projetos)
+// 4. SCROLL PROGRESS, NAVBAR GLASS, BACK-TO-TOP E MENU MOBILE
+// ==============================================================
+const scrollProgressEl = document.getElementById("scroll-progress");
+const navbarEl = document.getElementById("navbar");
+const backToTopBtn = document.getElementById("back-to-top");
+
+function updateScrollUI() {
+  const scrollTop = window.scrollY || document.documentElement.scrollTop;
+  const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+  const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+
+  if (scrollProgressEl) {
+    scrollProgressEl.style.width = `${pct}%`;
+  }
+  if (navbarEl) {
+    navbarEl.classList.toggle("is-scrolled", scrollTop > 24);
+  }
+  if (backToTopBtn) {
+    backToTopBtn.classList.toggle("is-visible", scrollTop > 320);
+  }
+}
+
+window.addEventListener("scroll", updateScrollUI, { passive: true });
+updateScrollUI();
+
+if (backToTopBtn) {
+  backToTopBtn.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+}
+
+// Menu mobile
+const menuToggle = document.getElementById("menu-toggle");
+const mobileDrawer = document.getElementById("mobile-drawer");
+
+if (menuToggle && mobileDrawer) {
+  function setDrawerOpen(open) {
+    mobileDrawer.classList.toggle("is-open", open);
+    mobileDrawer.setAttribute("aria-hidden", String(!open));
+    menuToggle.setAttribute("aria-expanded", String(open));
+    document.body.style.overflow = open ? "hidden" : "";
+  }
+
+  menuToggle.addEventListener("click", () => {
+    setDrawerOpen(!mobileDrawer.classList.contains("is-open"));
+  });
+
+  mobileDrawer.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => setDrawerOpen(false));
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && mobileDrawer.classList.contains("is-open")) {
+      setDrawerOpen(false);
+    }
+  });
+}
+
+// Botão de compartilhar / copiar link no rodapé
+const shareBtn = document.getElementById("share-site-btn");
+const toastEl = document.getElementById("toast");
+let toastTimer = null;
+
+function showToast(message) {
+  if (!toastEl) return;
+  toastEl.textContent = message;
+  toastEl.classList.add("is-visible");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toastEl.classList.remove("is-visible"), 2400);
+}
+
+if (shareBtn) {
+  shareBtn.addEventListener("click", async () => {
+    const url = window.location.href;
+    try {
+      if (navigator.share) {
+        await navigator.share({ title: document.title, url });
+      } else {
+        await navigator.clipboard.writeText(url);
+        showToast("Link copiado para a área de transferência!");
+      }
+    } catch {
+      try {
+        await navigator.clipboard.writeText(url);
+        showToast("Link copiado!");
+      } catch {
+        showToast("Copie o endereço na barra do navegador.");
+      }
+    }
+  });
+}
+
+// ==============================================================
+// 5. ACCORDION DE FAQ NUMERADO (Home e Sobre)
+// ==============================================================
+document.querySelectorAll(".faq-trigger").forEach((trigger) => {
+  trigger.addEventListener("click", () => {
+    const row = trigger.closest(".faq-row");
+    if (!row) return;
+    const isOpen = row.classList.contains("is-open");
+
+    // Fecha os demais itens no mesmo card para manter visual limpo
+    const parentCard = row.closest(".faq-card");
+    if (parentCard) {
+      parentCard.querySelectorAll(".faq-row.is-open").forEach((openRow) => {
+        if (openRow !== row) {
+          openRow.classList.remove("is-open");
+          const btn = openRow.querySelector(".faq-trigger");
+          if (btn) btn.setAttribute("aria-expanded", "false");
+        }
+      });
+    }
+
+    row.classList.toggle("is-open", !isOpen);
+    trigger.setAttribute("aria-expanded", String(!isOpen));
+  });
+});
+
+// ==============================================================
+// 6. RENDERIZAÇÃO DE PROJETOS (projetos.html) + MODAL (Home & Projetos)
 // ==============================================================
 function buildProjectCard(p) {
   const thumbContent = p.image
@@ -151,12 +270,6 @@ function buildProjectCard(p) {
   `;
 }
 
-// Vitrine da Home (3 projetos em destaque)
-const featuredContainer = document.getElementById("featured-projects");
-if (featuredContainer) {
-  featuredContainer.innerHTML = PROJECTS.filter((p) => p.featured).map(buildProjectCard).join("");
-}
-
 // Lista completa na página projetos.html com filtros
 const allProjectsContainer = document.getElementById("all-projects");
 if (allProjectsContainer) {
@@ -182,7 +295,7 @@ if (allProjectsContainer) {
   renderAllProjects();
 }
 
-// Modal de detalhes (Home e Projetos)
+// Modal de detalhes (Home bento cards e Projetos cards)
 const modalBackdrop = document.getElementById("project-modal");
 if (modalBackdrop) {
   const mCat = document.getElementById("modal-cat");
@@ -192,10 +305,8 @@ if (modalBackdrop) {
   const mResult = document.getElementById("modal-result");
   const mCta = document.getElementById("modal-cta");
 
-  document.addEventListener("click", (e) => {
-    const btn = e.target.closest("[data-open-modal]");
-    if (!btn) return;
-    const p = PROJECTS.find((item) => item.id === btn.dataset.openModal);
+  function openProjectModal(projectId) {
+    const p = PROJECTS.find((item) => item.id === projectId);
     if (!p) return;
 
     mCat.textContent = `${p.category} · ${p.domain}`;
@@ -205,6 +316,25 @@ if (modalBackdrop) {
     mResult.textContent = p.result;
     mCta.href = `contato.html?tipo=${encodeURIComponent(p.contactType)}&ref=${encodeURIComponent(p.title)}`;
     modalBackdrop.hidden = false;
+  }
+
+  document.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-open-modal]");
+    if (!btn) return;
+    openProjectModal(btn.dataset.openModal);
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !modalBackdrop.hidden) {
+      modalBackdrop.hidden = true;
+    }
+    if (e.key === "Enter" || e.key === " ") {
+      const target = document.activeElement?.closest("[data-open-modal]");
+      if (target && target.tagName !== "BUTTON" && target.tagName !== "A") {
+        e.preventDefault();
+        openProjectModal(target.dataset.openModal);
+      }
+    }
   });
 
   document.getElementById("modal-close-btn").addEventListener("click", () => {
@@ -217,7 +347,7 @@ if (modalBackdrop) {
 }
 
 // ==============================================================
-// 5. LÓGICA DA PÁGINA DE CONTATO (contato.html)
+// 7. LÓGICA DA PÁGINA DE CONTATO (contato.html)
 // ==============================================================
 const contactForm = document.getElementById("contact-form");
 if (contactForm) {
