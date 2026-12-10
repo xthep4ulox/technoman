@@ -17,30 +17,13 @@ const CONFIG = {
 // ==============================================================
 const PROJECTS = [
   {
-    id: "brassaria-internacional",
-    title: "Brassaria Internacional",
-    category: "Site Institucional",
-    contactType: "Site Institucional",
-    result: "100% Sob Medida",
-    domain: "brassariainternacional.com.br",
-    liveUrl: "",
-    image: "",
-    bg: "linear-gradient(135deg, #2B1D14 0%, #140E0A 100%)",
-    headline: "Experiência marcante, ambiente e reservas rápidas",
-    summary: "Site comercial desenvolvido para destacar a identidade da marca, apresentar o espaço e facilitar o contato direto pelo celular.",
-    challenge: "Criar uma presença digital à altura do ambiente presencial, com navegação simples para quem busca informações rápidas no celular.",
-    solution: "Layout autoral com carregamento leve, hierarquia visual forte e atalhos diretos para atendimento e reservas no WhatsApp.",
-    tags: ["Site Institucional", "Mobile-First", "Identidade Digital"],
-    featured: true
-  },
-  {
     id: "simulados-ung",
     title: "Simulados UNG",
     category: "Sistema Web",
     contactType: "Sistema ou Projeto Sob Medida",
     result: "Plataforma Web",
-    domain: "simulados-ung",
-    liveUrl: "",
+    domain: "simulados-ung.vercel.app",
+    liveUrl: "https://simulados-ung.vercel.app",
     image: "",
     bg: "linear-gradient(135deg, #162235 0%, #0B111C 100%)",
     headline: "Plataforma prática para treinar questões e provas",
@@ -56,8 +39,8 @@ const PROJECTS = [
     category: "Landing Page",
     contactType: "Landing Page de Vendas",
     result: "Foco em Conversão",
-    domain: "studionavarro.com.br",
-    liveUrl: "",
+    domain: "studionavarro.vercel.app",
+    liveUrl: "https://studionavarro.vercel.app",
     image: "",
     bg: "linear-gradient(135deg, #23201E 0%, #11100F 100%)",
     headline: "Posicionamento sofisticado e captação de clientes",
@@ -239,7 +222,10 @@ function buildProjectCard(p) {
         </div>`;
 
   const liveLink = p.liveUrl
-    ? `<a class="project-action-btn" href="${p.liveUrl}" target="_blank" rel="noopener noreferrer">Visitar site ↗</a>`
+    ? `<div style="display:flex;align-items:center;gap:14px;">
+        <a class="project-action-btn" href="${p.liveUrl}" target="_blank" rel="noopener noreferrer">Visitar site ↗</a>
+        <button type="button" class="project-action-btn" style="opacity:0.75;" data-open-modal="${p.id}">Detalhes +</button>
+      </div>`
     : `<button type="button" class="project-action-btn" data-open-modal="${p.id}">Ver detalhes +</button>`;
 
   return `
@@ -319,6 +305,7 @@ if (modalBackdrop) {
   }
 
   document.addEventListener("click", (e) => {
+    if (e.target.closest("a")) return;
     const btn = e.target.closest("[data-open-modal]");
     if (!btn) return;
     openProjectModal(btn.dataset.openModal);
